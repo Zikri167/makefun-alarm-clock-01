@@ -4,10 +4,15 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const entry = "My ringtone auditioned in your dream. It got cast as rain.";
+const entry = "I rang. Your dream cast me as rain. I stayed in character.";
 
-if (entry.length < 1 || entry.length > 100 || entry.includes("\n")) {
-  throw new Error("entry must be a single line of 1-100 characters");
+if (
+  entry.length < 1 ||
+  entry.length > 100 ||
+  entry.includes("\n") ||
+  entry.trim().length === 0
+) {
+  throw new Error("entry must be a single non-empty line of 1-100 characters");
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
